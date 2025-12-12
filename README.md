@@ -37,13 +37,60 @@ Once you have a token (either your own or one from the generator), run:
 python3 OAuth_JWT_Token_Security_Analyzer.py --token "<JWT_HERE>" --secret "<your_secret>"
 ```
 
-#### Example:
+### **Example**
 
 ```
 python3 OAuth_JWT_Token_Security_Analyzer.py \
     --token "xxx.yyy.zzz" \
     --secret "my_secret_key"
 ```
+
+### **Note**
+
+* If you mistype the token or forget to pass `--secret`, the script will still run — but the signature check will fail.
+  You’ll see something like:
+
+```
+SIGNATURE VALID? False/INVALID
+Overall Risk: HIGH
+```
+
+* The tool treats any invalid or unverifiable signature as **high-risk** on purpose.
+
+---
+
+### **Important**
+
+When running the analyzer:
+
+* Your **token must always be in quotes**.
+* Your **secret should NOT be in quotes** unless it contains spaces.
+
+Correct:
+
+```
+python3 OAuth_JWT_Token_Security_Analyzer.py --token "xxx.yyy.zzz" --secret my_secret_key
+```
+
+Also fine (if secret contains spaces):
+
+```
+python3 OAuth_JWT_Token_Security_Analyzer.py --token "xxx.yyy.zzz" --secret "my secret with spaces"
+```
+
+This also works:
+
+```
+--secret "my_secret"
+```
+
+…but quoting the **token** is mandatory.
+
+---
+
+The script uses a strict signature comparison (`hmac.compare_digest`), so even tiny mistakes (wrong secret, typo in token, copy-paste errors) will show up clearly.
+
+If you try a token with an unsupported algorithm (e.g., RS256), the script won’t crash — it just skips signature verification and tells you.
 
 ---
 
